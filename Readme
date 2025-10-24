@@ -1,0 +1,18 @@
+1. Start with a initial coordinate af_modeled.pdb
+
+2. Copy automated_MixMD_box_gen.py  box_gen_functions.py  tleap.in from the setup_code/ directory. Update the code based on the solvent concentration. 
+
+3. Submit mixMD_setup.sh from script_25 directory-  this will generate initial topology and coordinates. 
+
+4. Now submit script_25/chain_mix.sh
+
+5. Once the job is done, we need to run analysis. We first need to run process the trajectory-
+a. cpptraj -i ../../analysis/cpptraj_strip.in -- to autoimage and strip off the solvents
+b. cpptraj -i ../../analsys/cpptraj_rmsf.in -- get the rmsf
+c. cpptraj -i ../../analsys/cpptraj_rmsd.in -- get the rmsd
+d. cpptraj -i ../../analsys/cpptraj_natC.in -- get the native contact time series
+
+e. python ../../analysis/true_pos.py --- process the native contact
+f. python ../../analysis/fnat_plot_avg.py --- process the native contact
+g. python ../../analysis/solvent_contact_analysis.py --- plot solvent contact
+

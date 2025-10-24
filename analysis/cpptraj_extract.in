@@ -1,0 +1,10 @@
+parm af_eth_solvated.prmtop
+trajin md.nc
+strip !:1-718
+trajout frame_1000.pdb onlyframes 1000
+trajout frame_2000.pdb onlyframes 2000
+trajout frame_3000.pdb onlyframes 3000
+trajout frame_4000.pdb onlyframes 4000
+trajout frame_5000.pdb onlyframes 5000
+go
+quit

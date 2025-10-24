@@ -1,0 +1,29 @@
+parm af_eth_solvated.prmtop
+trajin md.nc
+autoimage anchor @CA
+strip :WAT # This strips water molecules
+strip :Na+ # This strips sodium ions, add similar lines for other ions
+strip :Cl-
+strip :ETH
+trajout protein.nc
+go
+
+clear all
+parm af_eth_solvated.prmtop
+trajin ../af_eth_solvated.pdb
+strip :WAT # This strips water molecules
+strip :Na+ # This strips sodium ions, add similar lines for other ions
+strip :Cl-
+strip :ETH
+trajout ../first.pdb
+go
+
+clear all
+parm af_eth_solvated.prmtop
+parmstrip :WAT # This strips water molecules
+parmstrip :Na+ # This strips sodium ions, add similar lines for other ions
+parmstrip :Cl-
+parmstrip :ETH
+parmwrite out protein.top
+go
+quit

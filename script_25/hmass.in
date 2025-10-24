@@ -1,0 +1,3 @@
+parm af_eth_solvated.prmtop
+hmassrepartition
+outparm system_hmass.top

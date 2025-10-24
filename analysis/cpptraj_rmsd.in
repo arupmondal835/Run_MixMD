@@ -1,0 +1,7 @@
+parm protein.top
+trajin protein.nc
+parm ../first.pdb
+reference ../first.pdb parm ../first.pdb
+rmsd reference @CA,C,N out rmsd_backbone.out 
+go
+quit

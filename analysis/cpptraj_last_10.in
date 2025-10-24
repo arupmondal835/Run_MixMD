@@ -1,0 +1,5 @@
+parm system_hmass.top
+trajin md.nc last -10
+trajout md.dcd
+go
+quit

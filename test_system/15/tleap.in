@@ -1,0 +1,15 @@
+source leaprc.protein.ff19SB
+source leaprc.water.opc
+source leaprc.gaff2
+loadamberparams ../../ethanol_parameter/ethanol.frcmod
+loadamberprep ../../ethanol_parameter/ethanol.prepi
+IPA =loadpdb ../../ethanol_parameter/ethanol2.pdb
+set IPA restype solvent
+setbox IPA centers
+prot = loadpdb af_modeled.pdb 
+addions prot Na+ 0
+solvateshell prot IPA 7.0 0.50
+solvatebox prot OPCBOX 12.0 1.0 
+savepdb prot af_eth_solvated.pdb
+saveamberparm prot af_eth_solvated.prmtop af_eth_solvated.inpcrd
+quit

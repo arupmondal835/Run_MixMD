@@ -1,0 +1,7 @@
+parm protein.top
+trajin ../first.pdb
+trajin protein.nc 1 last 10
+nativecontacts !@H* distance 5.0 writecontacts contacts.out contactpdb contacts.pdb series seriesout contacts_full.series savenonnative seriesnnout contacts.nonnative.series
+run
+quit
+
